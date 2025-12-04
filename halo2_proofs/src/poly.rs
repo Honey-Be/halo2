@@ -5,7 +5,7 @@
 use crate::arithmetic::parallelize;
 use crate::plonk::Assigned;
 
-use group::ff::{BatchInvert, Field};
+use ff::{BatchInvert, Field};
 
 use std::fmt::Debug;
 use std::marker::PhantomData;
@@ -326,7 +326,6 @@ impl Rotation {
 mod tests {
     use ff::Field;
     use pasta_curves::pallas;
-    use rand_core::OsRng;
 
     use super::{EvaluationDomain, Rotation};
 
@@ -338,7 +337,7 @@ mod tests {
         // Create a random polynomial.
         let mut poly = domain.empty_lagrange();
         for coefficient in poly.iter_mut() {
-            *coefficient = pallas::Base::random(OsRng);
+            *coefficient = pallas::Base::random(&mut rand::rng());
         }
 
         // Pick a chunk size that is guaranteed to not be a multiple of the polynomial

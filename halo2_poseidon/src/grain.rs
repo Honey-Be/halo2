@@ -3,7 +3,7 @@
 use core::marker::PhantomData;
 
 use bitvec::prelude::*;
-use group::ff::{Field, FromUniformBytes, PrimeField};
+use ff::{Field, FromUniformBytes, PrimeField};
 
 const STATE: usize = 80;
 

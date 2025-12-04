@@ -1,6 +1,5 @@
 use group::ff::{Field, FromUniformBytes};
 use pasta_curves::arithmetic::CurveAffine;
-use rand_core::OsRng;
 
 use super::{verify_proof, VerificationStrategy};
 use crate::{
@@ -86,7 +85,7 @@ where
             // Scale the MSM by a random factor to ensure that if the existing MSM has
             // `is_zero() == false` then this argument won't be able to interfere with it
             // to make it true, with high probability.
-            acc.scale(C::Scalar::random(OsRng));
+            acc.scale(C::Scalar::random(&mut rand::rng()));
 
             acc.add_msm(&msm);
             acc

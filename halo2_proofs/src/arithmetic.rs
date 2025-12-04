@@ -426,17 +426,14 @@ pub fn lagrange_interpolate<F: Field>(points: &[F], evals: &[F]) -> Vec<F> {
 }
 
 #[cfg(test)]
-use rand_core::OsRng;
-
-#[cfg(test)]
 use crate::pasta::Fp;
 
 #[test]
 fn test_lagrange_interpolate() {
-    let rng = OsRng;
+    let mut rng = rand::rng();
 
-    let points = (0..5).map(|_| Fp::random(rng)).collect::<Vec<_>>();
-    let evals = (0..5).map(|_| Fp::random(rng)).collect::<Vec<_>>();
+    let points = (0..5).map(|_| Fp::random(&mut rng)).collect::<Vec<_>>();
+    let evals = (0..5).map(|_| Fp::random(&mut rng)).collect::<Vec<_>>();
 
     for coeffs in 0..5 {
         let points = &points[0..coeffs];

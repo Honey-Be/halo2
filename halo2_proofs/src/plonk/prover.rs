@@ -732,7 +732,6 @@ fn test_create_proof() {
         transcript::{Blake2bWrite, Challenge255},
     };
     use pasta_curves::EqAffine;
-    use rand_core::OsRng;
 
     #[derive(Clone, Copy)]
     struct MyCircuit;
@@ -768,7 +767,7 @@ fn test_create_proof() {
         &pk,
         &[MyCircuit, MyCircuit],
         &[],
-        OsRng,
+        rand::rng(),
         &mut transcript,
     );
     assert!(matches!(proof.unwrap_err(), Error::InvalidInstances));
@@ -779,7 +778,7 @@ fn test_create_proof() {
         &pk,
         &[MyCircuit, MyCircuit],
         &[&[], &[]],
-        OsRng,
+        rand::rng(),
         &mut transcript,
     )
     .expect("proof generation should not fail");

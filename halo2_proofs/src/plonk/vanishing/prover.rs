@@ -47,7 +47,7 @@ impl<C: CurveAffine> Argument<C> {
             *coeff = C::Scalar::random(&mut rng);
         }
         // Sample a random blinding factor
-        let random_blind = Blind(C::Scalar::random(rng));
+        let random_blind = Blind(C::Scalar::random(&mut rng));
 
         // Commit
         let c = params.commit(&random_poly, random_blind).to_affine();

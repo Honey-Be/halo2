@@ -1,7 +1,16 @@
 [workspace]
+resolver = "2"
 members = [
     "halo2",
     "halo2_gadgets",
     "halo2_poseidon",
     "halo2_proofs",
 ]
+
+[workspace.dependencies]
+group = "0.13"
+
+[patch.crates-io]
+group = { git = "https://github.com/Honey-Be/group", branch = "vwallet-compat" }
+pasta_curves = { git = "https://github.com/newsniper-org/pasta_curves", branch = "vwallet-compat" }
+ff = { git = "https://github.com/Honey-Be/ff", branch = "vwallet-compat"}

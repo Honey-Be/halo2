@@ -845,7 +845,7 @@ pub(crate) mod tests {
             config.lookup_config.load_range_check_table(&mut layouter)?;
 
             // Generate a random non-identity point P
-            let p_val = pallas::Point::random(rand::rngs::OsRng).to_affine(); // P
+            let p_val = pallas::Point::random(rand::rng()).to_affine(); // P
             let p = super::NonIdentityPoint::new(
                 chip.clone(),
                 layouter.namespace(|| "P"),
@@ -859,7 +859,7 @@ pub(crate) mod tests {
             )?;
 
             // Generate a random non-identity point Q
-            let q_val = pallas::Point::random(rand::rngs::OsRng).to_affine(); // Q
+            let q_val = pallas::Point::random(rand::rng()).to_affine(); // Q
             let q = super::NonIdentityPoint::new(
                 chip.clone(),
                 layouter.namespace(|| "Q"),

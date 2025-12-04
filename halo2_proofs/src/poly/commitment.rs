@@ -151,7 +151,7 @@ impl<C: CurveAffine> Params<C> {
 
     /// Generates an empty multiscalar multiplication struct using the
     /// appropriate params.
-    pub fn empty_msm(&self) -> MSM<C> {
+    pub fn empty_msm<'a>(&'a self) -> MSM<'a, C> {
         MSM::new(self)
     }
 
@@ -259,7 +259,6 @@ impl<F: Field> MulAssign<F> for Blind<F> {
 fn test_commit_lagrange_epaffine() {
     const K: u32 = 6;
 
-    use rand_core::OsRng;
 
     use crate::pasta::{EpAffine, Fq};
     let params = Params::<EpAffine>::new(K);
@@ -273,7 +272,7 @@ fn test_commit_lagrange_epaffine() {
 
     let b = domain.lagrange_to_coeff(a.clone());
 
-    let alpha = Blind(Fq::random(OsRng));
+    let alpha = Blind(Fq::random(&mut rand::rng()));
 
     assert_eq!(params.commit(&b, alpha), params.commit_lagrange(&a, alpha));
 }
@@ -282,7 +281,6 @@ fn test_commit_lagrange_epaffine() {
 fn test_commit_lagrange_eqaffine() {
     const K: u32 = 6;
 
-    use rand_core::OsRng;
 
     use crate::pasta::{EqAffine, Fp};
     let params = Params::<EqAffine>::new(K);
@@ -296,7 +294,7 @@ fn test_commit_lagrange_eqaffine() {
 
     let b = domain.lagrange_to_coeff(a.clone());
 
-    let alpha = Blind(Fp::random(OsRng));
+    let alpha = Blind(Fp::random(&mut rand::rng()));
 
     assert_eq!(params.commit(&b, alpha), params.commit_lagrange(&a, alpha));
 }
@@ -306,7 +304,6 @@ fn test_opening_proof() {
     const K: u32 = 6;
 
     use ff::Field;
-    use rand_core::OsRng;
 
     use super::{
         commitment::{Blind, Params},
@@ -318,7 +315,7 @@ fn test_opening_proof() {
         Blake2bRead, Blake2bWrite, Challenge255, Transcript, TranscriptRead, TranscriptWrite,
     };
 
-    let rng = OsRng;
+    let mut rng = rand::rng();
 
     let params = Params::<EpAffine>::new(K);
     let mut params_buffer = vec![];
@@ -333,7 +330,7 @@ fn test_opening_proof() {
         *a = Fq::from(i as u64);
     }
 
-    let blind = Blind(Fq::random(rng));
+    let blind = Blind(Fq::random(&mut rng));
 
     let p = params.commit(&px, blind).to_affine();
 

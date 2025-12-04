@@ -74,7 +74,7 @@ Firstly, add all the dependencies particular to your WASM interfacing functions 
 
 ```toml
 [target.'cfg(target_family = "wasm")'.dependencies]
-getrandom = { version = "0.2", features = ["js"]}
+getrandom = { version = "0.3.4" }
 wasm-bindgen = { version = "0.2.81", features = ["serde-serialize"]}
 console_error_panic_hook = "0.1.7"
 rayon = "1.5"

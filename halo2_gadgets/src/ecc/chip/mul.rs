@@ -465,7 +465,6 @@ pub mod tests {
         plonk::Error,
     };
     use pasta_curves::pallas;
-    use rand::rngs::OsRng;
 
     use crate::{
         ecc::{
@@ -506,7 +505,7 @@ pub mod tests {
 
         // [a]B
         {
-            let scalar_val = pallas::Base::random(OsRng);
+            let scalar_val = pallas::Base::random(&mut rand::rng());
             let (result, _) = {
                 let scalar = chip.load_private(
                     layouter.namespace(|| "random scalar"),
